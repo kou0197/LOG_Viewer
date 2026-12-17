@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#34475e"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><title>ココフォリア ログビュアー</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#39777d"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><title>ココフォリア ログビュアー</title><style>
 *{box-sizing:border-box;}
 :root{--bg:#f2e7e7;--panel:#fff;--ink:#263343;--muted:#687889;--line:#dce3eb;--accent:#426b83;--fs:15px;--space:14px;}
 body.dark{--bg:#151e28;--panel:#202c38;--ink:#e2e8ef;--muted:#a6b4c2;--line:#354453;--accent:#9cc9df;}
@@ -872,7 +872,7 @@ body.dark{--ribbon-select:#cb899b;--ribbon-fill:#a35b6c;--ribbon-label:#573744;-
  <div class="search-results-controls"><div class="search-result-filters"><label for="resultChannel">タブ<select id="resultChannel" aria-label="検索結果のタブ"></select></label><label for="resultDate">日付<select id="resultDate" aria-label="検索結果の日付"></select></label></div><p id="searchResultsCount" class="muted" role="status" aria-live="polite"></p></div>
  <div id="searchResultsList" class="search-results-list" role="list" aria-label="該当する発言" tabindex="0"></div>
  <div class="search-results-footer"><button id="resultPrev" type="button" aria-label="前のページ">‹ 前へ</button><div class="search-page-control"><label for="resultPage" class="search-page-label">ページ</label><input id="resultPage" type="number" min="1" value="1" aria-label="移動するページ"><span id="resultPageTotal">/ 1</span></div><button id="resultNext" type="button" aria-label="次のページ">次へ ›</button></div>
- </dialog><dialog id="peopleModal" aria-labelledby="peopleTitle"><div class="speaker-modal-inner"><div class="speaker-heading"><h3 id="peopleTitle">発言者一覧</h3><button id="peopleClose" aria-label="閉じる">×</button></div><input id="peopleSearch" type="search" placeholder="発言者名を検索" aria-label="発言者名を検索"><div class="speaker-heading"><span id="peopleCount" class="muted" aria-live="polite"></span><select id="peopleSort" aria-label="並び替え"><option value="count">発言数順</option><option value="name">名前順</option><option value="original">登場順</option></select></div><div class="controls speaker-controls"><button id="all">全選択</button><button id="none">全解除</button><button id="peopleInvert">選択反転</button></div><div class="people" id="people"></div><div class="speaker-footer"><span class="muted">選択した発言者のみ表示</span><button id="peopleApply">適用する</button></div></div></dialog><dialog id="bookmarkModal" class="archive-dialog" aria-labelledby="bookmarkTitle"><div class="archive-head"><div><h3 id="bookmarkTitle">読書の栞</h3><p>保存した読書位置から再開できます。</p></div><button id="bookmarkClose" aria-label="閉じる">×</button></div><div class="archive-body"><label for="bookmarkSelect">保存した栞を選択</label><select id="bookmarkSelect"></select><div id="bookmarkStatus" class="archive-preview"></div></div><div class="archive-footer"><button id="bookmarkRemove" class="archive-danger">栞を外す</button><button id="bookmarkJump" class="archive-primary">栞から読む</button></div></dialog><dialog id="library" class="archive-dialog" aria-labelledby="libraryTitle"><div class="archive-head"><div><h3 id="libraryTitle"></h3><p id="libraryDescription"></p></div><button id="libraryClose" aria-label="閉じる">×</button></div><div class="archive-tools"><input id="librarySearch" type="search" placeholder="保存内容を検索" aria-label="保存内容を検索"><span id="libraryCount" class="muted" aria-live="polite"></span></div><div id="libraryList"></div></dialog><dialog class="archive-dialog" id="sceneName" aria-labelledby="sceneDialogHeading"><div class="ribbon-heading"><div><h3 id="sceneDialogHeading">リボンを登録</h3><div class="muted">指定した場面を名前を付けて保存します。</div></div><button id="sceneAbort" aria-label="閉じる" title="閉じる">×</button></div><div class="ribbon-summary"><strong id="ribbonModeText"></strong><span id="ribbonCount"></span><div id="ribbonChannels" class="muted"></div></div><div class="ribbon-endpoints"><section><strong>開始位置</strong><div id="ribbonStartMeta" class="muted"></div><div id="ribbonStartText" class="ribbon-preview"></div></section><div class="ribbon-connector" aria-hidden="true">↓</div><section><strong>終了位置</strong><div id="ribbonEndMeta" class="muted"></div><div id="ribbonEndText" class="ribbon-preview"></div></section></div><label for="sceneInput" class="ribbon-name-label">リボン名</label><input id="sceneInput" placeholder="例：探索開始から合流まで" maxlength="100" autocomplete="off"><div class="muted">名前は保存後も変更できます。</div><div class="ribbon-actions"><button id="ribbonBack">範囲を選び直す</button><button id="sceneSave" disabled>リボンを保存</button></div></dialog><dialog id="settings" aria-labelledby="settingsTitle"><div class="settinghead"><h3 id="settingsTitle">閲覧設定</h3><button id="settingsClose" type="button" aria-label="閉じる" title="閉じる">×</button></div><div class="settings-tabs" role="tablist" aria-label="閲覧設定の分類"><button type="button" id="settings-tab-basic" role="tab" aria-controls="settings-panel-basic" aria-selected="true" tabindex="0" data-settings-tab="basic">基本</button><button type="button" id="settings-tab-text" role="tab" aria-controls="settings-panel-text" aria-selected="false" tabindex="-1" data-settings-tab="text">文字・アイコン</button><button type="button" id="settings-tab-display" role="tab" aria-controls="settings-panel-display" aria-selected="false" tabindex="-1" data-settings-tab="display">ログ表示</button><button type="button" id="settings-tab-manage" role="tab" aria-controls="settings-panel-manage" aria-selected="false" tabindex="-1" data-settings-tab="manage">配色・保存</button></div><div class="settings-body"><div class="settings-panel" id="settings-panel-basic" role="tabpanel" aria-labelledby="settings-tab-basic"><section class="setting-section preset-section"><div class="preset-heading"><h4>閲覧プリセット</h4><span id="presetStatus" class="muted" aria-live="polite">標準</span></div><div class="preset-options" role="group" aria-label="閲覧プリセット"><button type="button" data-reading-preset="compact" aria-pressed="false"><strong>コンパクト</strong><small>情報量を重視</small></button><button type="button" data-reading-preset="standard" aria-pressed="true"><strong>標準</strong><small>バランス重視</small></button><button type="button" data-reading-preset="relaxed" aria-pressed="false"><strong>ゆったり</strong><small>読みやすさ重視</small></button></div><small>文字サイズ・行間・アイコン・密度・本文幅を一括変更します。</small></section><section class="setting-section"><h4>テーマ</h4><label>配色<select id="palette"><option value="light">ライト</option><option value="dark">ダーク</option></select></label></section></div><div class="settings-panel" id="settings-panel-text" role="tabpanel" aria-labelledby="settings-tab-text" hidden><section class="setting-section"><h4>文字</h4><label>フォント<select id="readingFont"><option value="default">標準（現在のフォント）</option><option value="gothic">游ゴシック</option><option value="meiryo">メイリオ</option><option value="mincho">明朝体</option><option value="rounded">丸ゴシック</option><option value="biz">BIZ UDゴシック</option><option value="mono">等幅フォント</option></select></label><label>文字の太さ<select id="readingWeight"><option value="400" selected>標準</option><option value="700">太い</option></select></label><label class="rangeLabel">文字サイズ <output id="sizeOut"></output><input type="range" id="size" min="12" max="32" value="15"></label><label class="rangeLabel">行間 <output id="lineOut"></output><input type="range" id="line" min="1.2" max="2.8" step="0.1" value="1.8"></label><div class="font-preview"><small>プレビュー</small><div class="font-preview-text">あなたは静かに扉を開けた。<br>目星 70 → 32　成功</div></div></section><section class="setting-section"><h4>アイコン</h4><label class="rangeLabel">アイコンサイズ（PC基準） <output id="iconSizeOut"></output><input type="range" id="iconSize" min="32" max="240" value="45"></label><small>スマホでは画面幅に合わせて縮小します。</small></section></div><div class="settings-panel" id="settings-panel-display" role="tabpanel" aria-labelledby="settings-tab-display" hidden><section class="setting-section"><h4>レイアウト</h4><label>表示密度<select id="density"><option value="7">コンパクト</option><option value="14" selected>標準</option><option value="23">ゆったり</option></select></label><label>時系列の本文幅（PC）<select id="timelineWidth"><option value="720">狭め（720px）</option><option value="900">標準（900px）</option><option value="1100">広め（1100px）</option><option value="full">画面幅に合わせる</option></select></label><small>本文幅はPCの時系列表示に適用されます。</small></section><section class="setting-section"><h4>発言カード</h4><label>発言日時<select id="times"><option value="full">日付区切り＋時刻</option><option value="fullDetail">各発言に日付と時刻</option><option value="time">時刻のみ</option><option value="seconds">日付と時刻（秒付き）</option><option value="off">非表示</option></select></label><label>操作ボタン（PC）<select id="cardActions"><option value="hover">カーソルを合わせると表示</option><option value="always">常に表示</option><option value="menu">「⋯」メニューにまとめる</option></select></label><label>操作ボタン（スマホ）<select id="cardActionsMobile"><option value="always">常に表示</option><option value="menu" selected>「⋯」メニューにまとめる</option></select></label><small>PC・スマホそれぞれの表示方式を保存します。メニュー方式でも栞・お気に入りの印とリボン選択中の操作は表示されます。</small><label>サブタブのアイコン<select id="sub"><option value="normal">通常</option><option value="hide">非表示</option></select></label></section><section class="setting-section"><h4>表示する内容</h4><label><input type="checkbox" id="dice" checked> ダイス結果</label><label><input type="checkbox" id="blanks" checked> 空行</label><label><input type="checkbox" id="group" checked> 連続発言をまとめる</label></section></div><div class="settings-panel" id="settings-panel-manage" role="tabpanel" aria-labelledby="settings-tab-manage" hidden><section class="setting-section"><h4>タブの配色</h4><fieldset id="channelColors"><legend>タブカラー設定</legend><div id="channelColorRows"></div></fieldset></section><section class="setting-section viewer-data-actions"><h4>保存データ</h4><div class="viewer-data-buttons"><button id="backup">保存データ出力</button><button id="restore">保存データ読込</button><input id="restoreFile" type="file" accept=".json" hidden></div></section><section class="setting-section"><h4>設定の初期化</h4><button id="reset">表示設定を初期値に戻す</button><small class="reset-note">閲覧設定を初期値に戻します。ログや保存した栞は削除されません。</small></section></div></div></dialog><dialog id="modal"><h3 id="mt"></h3><div id="mc"></div><button id="close">閉じる</button></dialog><input id="logFile" type="file" accept=".json,application/json" hidden><div id="importScreen"><div id="importBox"><div class="home-brand"><span class="home-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></span><div><small>SESSION ARCHIVE</small><h2>ログライブラリ</h2><p>ココフォリア ログビュアー</p></div><button id="returnLog" hidden>← 閲覧に戻る</button></div><p id="homeStatus" role="status" aria-live="polite"></p><p id="importError" role="alert"></p><div class="home-grid"><section class="home-import"><h3>新しいログ</h3><div class="import-drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M12 17v-6 M9 14l3-3 3 3"/></svg><button id="chooseLog">＋ JSONを開く</button><p>ファイルをドラッグ＆ドロップ</p></div><p class="home-note">ログは外部へ送信されません。</p><button id="homeGuideOpen" class="home-guide-open" type="button">操作ガイド</button></section><section class="home-library"><div class="home-list-head"><h3>保存済みログ</h3><span id="homeCount" class="muted"></span></div><input id="homeSearch" type="search" placeholder="ログ名で検索" aria-label="保存済みログを検索"><div class="home-list-controls"><label for="homeSort"><span>並び順</span><select id="homeSort" aria-label="保存済みログの並び順"><option value="recent">最終閲覧が新しい順</option><option value="registered">登録が新しい順</option><option value="name">ログ名順</option></select></label><label for="homeFilter"><span>絞り込み</span><select id="homeFilter" aria-label="保存済みログの絞り込み"><option value="all">すべて</option><option value="pinned">固定したログ</option><option value="unread">未読</option><option value="read">既読</option></select></label></div><div id="savedLogs"></div><p id="homeEmpty" class="home-note" hidden></p></section></div><section class="home-backup"><h3>バックアップ</h3><div class="home-backup-actions"><button id="archiveExport" type="button">すべてのログを保存</button><button id="archiveImport" type="button">バックアップを復元</button><input id="archiveFile" type="file" accept=".json,application/json" hidden></div><p class="home-note">ログ本体・閲覧設定・管理情報（表示名・固定・既読）・栞・お気に入り・リボンをまとめて保存します。ブラウザのデータ削除や端末変更に備えて、バックアップを保管してください。</p></section></div></div><dialog id="homeManageModal" class="archive-dialog" aria-labelledby="homeManageTitle">
+ </dialog><dialog id="peopleModal" aria-labelledby="peopleTitle"><div class="speaker-modal-inner"><div class="speaker-heading"><h3 id="peopleTitle">発言者一覧</h3><button id="peopleClose" aria-label="閉じる">×</button></div><input id="peopleSearch" type="search" placeholder="発言者名を検索" aria-label="発言者名を検索"><div class="speaker-heading"><span id="peopleCount" class="muted" aria-live="polite"></span><select id="peopleSort" aria-label="並び替え"><option value="count">発言数順</option><option value="name">名前順</option><option value="original">登場順</option></select></div><div class="controls speaker-controls"><button id="all">全選択</button><button id="none">全解除</button><button id="peopleInvert">選択反転</button></div><div class="people" id="people"></div><div class="speaker-footer"><span class="muted">選択した発言者のみ表示</span><button id="peopleApply">適用する</button></div></div></dialog><dialog id="bookmarkModal" class="archive-dialog" aria-labelledby="bookmarkTitle"><div class="archive-head"><div><h3 id="bookmarkTitle">読書の栞</h3><p>保存した読書位置から再開できます。</p></div><button id="bookmarkClose" aria-label="閉じる">×</button></div><div class="archive-body"><label for="bookmarkSelect">保存した栞を選択</label><select id="bookmarkSelect"></select><div id="bookmarkStatus" class="archive-preview"></div></div><div class="archive-footer"><button id="bookmarkRemove" class="archive-danger">栞を外す</button><button id="bookmarkJump" class="archive-primary">栞から読む</button></div></dialog><dialog id="library" class="archive-dialog" aria-labelledby="libraryTitle"><div class="archive-head"><div><h3 id="libraryTitle"></h3><p id="libraryDescription"></p></div><button id="libraryClose" aria-label="閉じる">×</button></div><div class="archive-tools"><input id="librarySearch" type="search" placeholder="保存内容を検索" aria-label="保存内容を検索"><span id="libraryCount" class="muted" aria-live="polite"></span></div><div id="libraryList"></div></dialog><dialog class="archive-dialog" id="sceneName" aria-labelledby="sceneDialogHeading"><div class="ribbon-heading"><div><h3 id="sceneDialogHeading">リボンを登録</h3><div class="muted">指定した場面を名前を付けて保存します。</div></div><button id="sceneAbort" aria-label="閉じる" title="閉じる">×</button></div><div class="ribbon-summary"><strong id="ribbonModeText"></strong><span id="ribbonCount"></span><div id="ribbonChannels" class="muted"></div></div><div class="ribbon-endpoints"><section><strong>開始位置</strong><div id="ribbonStartMeta" class="muted"></div><div id="ribbonStartText" class="ribbon-preview"></div></section><div class="ribbon-connector" aria-hidden="true">↓</div><section><strong>終了位置</strong><div id="ribbonEndMeta" class="muted"></div><div id="ribbonEndText" class="ribbon-preview"></div></section></div><label for="sceneInput" class="ribbon-name-label">リボン名</label><input id="sceneInput" placeholder="例：探索開始から合流まで" maxlength="100" autocomplete="off"><div class="muted">名前は保存後も変更できます。</div><div class="ribbon-actions"><button id="ribbonBack">範囲を選び直す</button><button id="sceneSave" disabled>リボンを保存</button></div></dialog><dialog id="settings" aria-labelledby="settingsTitle"><div class="settinghead"><h3 id="settingsTitle">閲覧設定</h3><button id="settingsClose" type="button" aria-label="閉じる" title="閉じる">×</button></div><div class="settings-tabs" role="tablist" aria-label="閲覧設定の分類"><button type="button" id="settings-tab-basic" role="tab" aria-controls="settings-panel-basic" aria-selected="true" tabindex="0" data-settings-tab="basic">基本</button><button type="button" id="settings-tab-text" role="tab" aria-controls="settings-panel-text" aria-selected="false" tabindex="-1" data-settings-tab="text">文字・アイコン</button><button type="button" id="settings-tab-display" role="tab" aria-controls="settings-panel-display" aria-selected="false" tabindex="-1" data-settings-tab="display">ログ表示</button><button type="button" id="settings-tab-manage" role="tab" aria-controls="settings-panel-manage" aria-selected="false" tabindex="-1" data-settings-tab="manage">配色・保存</button></div><div class="settings-body"><div class="settings-panel" id="settings-panel-basic" role="tabpanel" aria-labelledby="settings-tab-basic"><section class="setting-section preset-section"><div class="preset-heading"><h4>閲覧プリセット</h4><span id="presetStatus" class="muted" aria-live="polite">標準</span></div><div class="preset-options" role="group" aria-label="閲覧プリセット"><button type="button" data-reading-preset="compact" aria-pressed="false"><strong>コンパクト</strong><small>情報量を重視</small></button><button type="button" data-reading-preset="standard" aria-pressed="true"><strong>標準</strong><small>バランス重視</small></button><button type="button" data-reading-preset="relaxed" aria-pressed="false"><strong>ゆったり</strong><small>読みやすさ重視</small></button></div><small>文字サイズ・行間・アイコン・密度・本文幅を一括変更します。</small></section><section class="setting-section"><h4>テーマ</h4><label>配色<select id="palette"><option value="light">ライト</option><option value="dark">ダーク</option></select></label></section></div><div class="settings-panel" id="settings-panel-text" role="tabpanel" aria-labelledby="settings-tab-text" hidden><section class="setting-section"><h4>文字</h4><label>フォント<select id="readingFont"><option value="default">標準（端末のフォント）</option><option value="notoSans">Noto Sans JP</option><option value="zenKaku">Zen Kaku Gothic New</option><option value="zenMaru">Zen Maru Gothic</option><option value="mPlus1p">M PLUS 1p</option></select></label><small id="readingWebFontNote" hidden>選択時にGoogle Fontsからフォントを取得します。取得できない場合は端末のフォントで表示します。</small><label>文字の太さ<select id="readingWeight"><option value="400" selected>標準</option><option value="700">太い</option></select></label><label class="rangeLabel">文字サイズ <output id="sizeOut"></output><input type="range" id="size" min="12" max="32" value="15"></label><label class="rangeLabel">行間 <output id="lineOut"></output><input type="range" id="line" min="1.2" max="2.8" step="0.1" value="1.8"></label><div class="font-preview"><small>プレビュー</small><div class="font-preview-text">あなたは静かに扉を開けた。<br>目星 70 → 32　成功</div></div></section><section class="setting-section"><h4>アイコン</h4><label class="rangeLabel">アイコンサイズ（PC基準） <output id="iconSizeOut"></output><input type="range" id="iconSize" min="32" max="240" value="45"></label><small>スマホでは画面幅に合わせて縮小します。</small></section></div><div class="settings-panel" id="settings-panel-display" role="tabpanel" aria-labelledby="settings-tab-display" hidden><section class="setting-section"><h4>レイアウト</h4><label>表示密度<select id="density"><option value="7">コンパクト</option><option value="14" selected>標準</option><option value="23">ゆったり</option></select></label><label>時系列の本文幅（PC）<select id="timelineWidth"><option value="720">狭め（720px）</option><option value="900">標準（900px）</option><option value="1100">広め（1100px）</option><option value="full">画面幅に合わせる</option></select></label><small>本文幅はPCの時系列表示に適用されます。</small></section><section class="setting-section"><h4>発言カード</h4><label>発言日時<select id="times"><option value="full">日付区切り＋時刻</option><option value="fullDetail">各発言に日付と時刻</option><option value="time">時刻のみ</option><option value="seconds">日付と時刻（秒付き）</option><option value="off">非表示</option></select></label><label>操作ボタン（PC）<select id="cardActions"><option value="hover">カーソルを合わせると表示</option><option value="always">常に表示</option><option value="menu">「⋯」メニューにまとめる</option></select></label><label>操作ボタン（スマホ）<select id="cardActionsMobile"><option value="always">常に表示</option><option value="menu" selected>「⋯」メニューにまとめる</option></select></label><small>PC・スマホそれぞれの表示方式を保存します。メニュー方式でも栞・お気に入りの印とリボン選択中の操作は表示されます。</small><label>サブタブのアイコン<select id="sub"><option value="normal">通常</option><option value="hide">非表示</option></select></label></section><section class="setting-section"><h4>表示する内容</h4><label><input type="checkbox" id="dice" checked> ダイス結果</label><label><input type="checkbox" id="blanks" checked> 空行</label><label><input type="checkbox" id="group" checked> 連続発言をまとめる</label></section></div><div class="settings-panel" id="settings-panel-manage" role="tabpanel" aria-labelledby="settings-tab-manage" hidden><section class="setting-section"><h4>タブの配色</h4><fieldset id="channelColors"><legend>タブカラー設定</legend><div id="channelColorRows"></div></fieldset></section><section class="setting-section viewer-data-actions"><h4>保存データ</h4><div class="viewer-data-buttons"><button id="backup">保存データ出力</button><button id="restore">保存データ読込</button><input id="restoreFile" type="file" accept=".json" hidden></div></section><section class="setting-section"><h4>設定の初期化</h4><button id="reset">表示設定を初期値に戻す</button><small class="reset-note">閲覧設定を初期値に戻します。ログや保存した栞は削除されません。</small></section></div></div></dialog><dialog id="modal"><h3 id="mt"></h3><div id="mc"></div><button id="close">閉じる</button></dialog><input id="logFile" type="file" accept=".json,application/json" hidden><div id="importScreen"><div id="importBox"><div class="home-brand"><span class="home-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></svg></span><div><small>SESSION ARCHIVE</small><h2>ログライブラリ</h2><p>ココフォリア ログビュアー</p></div><button id="returnLog" hidden>← 閲覧に戻る</button></div><p id="homeStatus" role="status" aria-live="polite"></p><p id="importError" role="alert"></p><div class="home-grid"><section class="home-import"><h3>新しいログ</h3><div class="import-drop"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M12 17v-6 M9 14l3-3 3 3"/></svg><button id="chooseLog">＋ JSONを開く</button><p>ファイルをドラッグ＆ドロップ</p></div><p class="home-note">ログは外部へ送信されません。</p><button id="homeGuideOpen" class="home-guide-open" type="button">操作ガイド</button></section><section class="home-library"><div class="home-list-head"><h3>保存済みログ</h3><span id="homeCount" class="muted"></span></div><input id="homeSearch" type="search" placeholder="ログ名で検索" aria-label="保存済みログを検索"><div class="home-list-controls"><label for="homeSort"><span>並び順</span><select id="homeSort" aria-label="保存済みログの並び順"><option value="recent">最終閲覧が新しい順</option><option value="registered">登録が新しい順</option><option value="name">ログ名順</option></select></label><label for="homeFilter"><span>絞り込み</span><select id="homeFilter" aria-label="保存済みログの絞り込み"><option value="all">すべて</option><option value="pinned">固定したログ</option><option value="unread">未読</option><option value="read">既読</option></select></label></div><div id="savedLogs"></div><p id="homeEmpty" class="home-note" hidden></p></section></div><section class="home-backup"><h3>バックアップ</h3><div class="home-backup-actions"><button id="archiveExport" type="button">すべてのログを保存</button><button id="archiveImport" type="button">バックアップを復元</button><input id="archiveFile" type="file" accept=".json,application/json" hidden></div><p class="home-note">ログ本体・閲覧設定・管理情報（表示名・固定・既読）・栞・お気に入り・リボンをまとめて保存します。ブラウザのデータ削除や端末変更に備えて、バックアップを保管してください。</p></section></div></div><dialog id="homeManageModal" class="archive-dialog" aria-labelledby="homeManageTitle">
  <div class="archive-head"><div><h3 id="homeManageTitle">ログの管理</h3><p id="homeManageOriginal"></p></div><button type="button" id="homeManageCancel" aria-label="閉じる">×</button></div>
  <div class="archive-body home-manager-body">
   <div id="homeManageForm">
@@ -1310,6 +1310,194 @@ header .header-utility .icon-tool:is(:hover,:focus-visible){background:var(--sof
  header #mobileToolsPanel .header-utility{display:inline-flex}
  header #mobileToolsPanel .header-utility .icon-tool{width:44px;height:44px;min-width:44px;min-height:44px}
 }
+
+/* Soft teal visual theme — independent from the viewer's layout and data logic. */
+:root{
+  --bg:#f3f2ee;
+  --panel:#fdfcf9;
+  --ink:#303b3b;
+  --muted:#626d6c;
+  --line:#dcded8;
+  --accent:#39777d;
+  --soft:#e0eeeb;
+  --gold:#8a713d;
+  --on-accent:#fff;
+  --focus:#39777d;
+  --control:#f0f1ed;
+  --shadow:0 10px 30px #304b4510;
+  --brand:#527e83;
+  --edge:#c4d8d5;
+  color-scheme:light;
+}
+body.dark{
+  --bg:#202828;
+  --panel:#293332;
+  --ink:#e8efeb;
+  --muted:#b5c3be;
+  --line:#455651;
+  --accent:#a2d6d3;
+  --soft:#344b49;
+  --gold:#e2c78c;
+  --on-accent:#183331;
+  --focus:#a2d6d3;
+  --control:#252e2d;
+  --shadow:0 12px 36px #0003;
+  --brand:#abd3d1;
+  --edge:#53746e;
+  color-scheme:dark;
+}
+body{
+  font-family:system-ui,"Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  letter-spacing:.01em;
+}
+button,input,select,textarea{
+  border-color:var(--line);border-radius:8px;
+}
+button:hover:not(:disabled),.top-pop summary:hover{
+  background:var(--soft);border-color:var(--edge);color:var(--accent);
+}
+input:is([type=search],[type=text],[type=number]),textarea,select{
+  background:var(--control);color:var(--ink);
+}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.84;}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px;
+}
+*{scrollbar-color:var(--edge) transparent;}
+/* Branding and the viewer's existing three-level toolbar. */
+header{background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 2px 7px #304b4508;}
+.title-row h1{color:var(--ink);font-weight:700;letter-spacing:.015em;}
+.title-row small{color:var(--brand);font-weight:650;letter-spacing:.14em;}
+header #openLog{background:var(--soft);color:var(--accent);border:1px solid transparent;border-radius:10px;}
+header #openLog:hover{border-color:var(--edge);}
+header .view-switch{background:var(--control);border:1px solid var(--line);border-radius:10px;}
+header .view-switch .mode-toggle>button.active:not(#modeKnob){color:var(--accent);}
+header .view-switch .mode-toggle>#modeKnob{background:var(--edge);}
+header .view-switch .mode-toggle>#modeKnob[aria-checked="true"]{background:var(--accent);}
+header .view-switch #syncMode{background:var(--panel);border-color:var(--line);border-radius:7px;}
+header #reading{background:var(--panel);border-color:var(--line);border-radius:8px;}
+body.reading header #reading{background:var(--soft);color:var(--accent);border-color:var(--edge);}
+header .header-utility .icon-tool{border-radius:8px;}
+header .top-menu{border-top-color:var(--line);}
+header .top-menu>.menu-tools{border-top-color:var(--line);}
+header .menu-tools .icon-tool{border-radius:8px;}
+header .menu-tools .icon-tool:is(:hover,.active),header #searchToggle.has-query,
+header #searchToggle[aria-expanded=true],header details[open]>.icon-tool{
+  background:var(--soft);color:var(--accent);
+}
+header .menu-tools #diceOnly[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);}
+#tabs button{border-radius:7px;}
+#tabs button:not([data-channel]).active{background:var(--soft);color:var(--accent);border-color:var(--edge);}
+#tabs button[data-channel].channel-on{
+  background:color-mix(in srgb,var(--channel-tone) 10%,var(--panel));
+  border-bottom-color:var(--channel-tone);
+}
+#tabs button[data-channel].channel-off{background:var(--panel);border-style:dashed;color:var(--muted);opacity:.76;}
+header #searchRow input#q{background:var(--control);border-radius:8px;}
+/* Reading area: soft surfaces, legible type, quiet boundaries. */
+#log .timeline-stream{background:color-mix(in srgb,var(--panel) 50%,var(--bg));border-color:var(--line);border-radius:13px;}
+#log .timeline-group{border-bottom-color:var(--line);}
+#log .timeline-channel{border-radius:7px;}
+#log .timeline-rail::after{background:var(--line);}
+#log .entry{border-radius:10px;box-shadow:none;}
+#log .entry.character-entry{border-radius:10px;}
+#log .entry.kp-entry:not(.has-roll){background:#eef3f0;border-color:#d3dfda;border-left-color:#92afa8;border-radius:10px;}
+body.dark #log .entry.kp-entry:not(.has-roll){background:#2b3a36;border-color:#465d55;border-left-color:#779b8d;}
+#log .kp-entry:not(.has-roll) .kp-label{background:#dce8e2;color:#42675c;}
+body.dark #log .kp-entry:not(.has-roll) .kp-label{background:#3d554c;color:#c9ded4;}
+#log .entry .meta .name{font-weight:700;}
+#log .meta .stamp{color:var(--muted);font-variant-numeric:tabular-nums;}
+#log .message-stack>.message~.message::after{background:var(--line);opacity:.88;}
+#log .entry.roll-card:not(.system-entry) .roll{border-radius:8px;}
+#log .chip{background:var(--control);border-color:var(--line);border-radius:6px;}
+#log .message-footer button{border-radius:6px;}
+#log .message-footer button:hover{background:var(--soft);}
+#log .parallel-grid .lane-title{border-radius:10px 10px 0 0;}
+#log .hybrid-grid .hybrid-lane,#log .full-sync .lane-frame{border-radius:0 0 10px 10px;}
+/* Home: preserve the two-column log library and improve its visual hierarchy. */
+#importScreen{background:var(--bg);}
+#importBox{
+  width:min(1000px,100%);padding:36px;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);background:var(--panel);
+}
+.home-brand{gap:16px;padding-bottom:24px;}
+.home-mark{width:54px;height:54px;border-radius:14px;background:var(--soft);color:var(--accent);}
+.home-mark svg{width:29px;height:29px;}
+.home-brand small{color:var(--brand);letter-spacing:.17em;font-size:11px;}
+.home-brand h2{font-size:25px;line-height:1.5;letter-spacing:.035em;margin:2px 0;color:var(--ink);}
+.home-brand p{font-size:12px;letter-spacing:.035em;}
+.home-brand #returnLog{background:var(--control);border-radius:8px;}
+.home-grid{gap:32px;padding-top:26px;}
+.home-grid h3,.home-backup h3{color:var(--brand);font-size:14px;letter-spacing:.06em;font-weight:700;}
+.home-import,.home-library{margin:0;}
+.home-import .import-drop{
+  background:var(--control);border:1px dashed var(--edge);border-radius:14px;
+  padding:34px 16px 28px;
+}
+.home-import .import-drop svg{color:var(--brand);margin-bottom:16px;}
+.home-import .import-drop p{font-size:12px;color:var(--muted);margin-top:12px;}
+#chooseLog{
+  min-height:40px;padding:9px 22px;background:var(--accent);color:var(--on-accent);
+  border:1px solid transparent;border-radius:24px;font-size:13px;font-weight:700;
+}
+#chooseLog:hover:not(:disabled){background:var(--accent);color:var(--on-accent);filter:brightness(.94);}
+#importBox.drag .import-drop{border-color:var(--accent);background:var(--soft);}
+.home-note{font-size:12px;line-height:1.75;}
+#homeGuideOpen{border-radius:8px;min-height:36px;}
+#homeSearch,.home-list-controls select{background:var(--control);border-color:var(--line);border-radius:8px;}
+.home-list-controls label{font-size:12px;}
+#homeEmpty:not([hidden]){
+  text-align:center;border:1px dashed var(--line);border-radius:12px;background:var(--control);
+  margin:12px 0 0;padding:30px 12px;color:var(--muted);
+}
+#savedLogs .saved-row .home-log-open{border-radius:9px;}
+#savedLogs .saved-row .home-log-manage{border-radius:8px;}
+#savedLogs .saved-row .home-log-state.is-unread{background:var(--soft);color:var(--accent);}
+.home-backup{margin:26px 0 0;padding-top:20px;gap:10px;}
+.home-backup-actions button{border-radius:9px;background:var(--panel);}
+.home-backup-actions button:hover{background:var(--soft);}
+.home-backup .home-note{font-size:12px;line-height:1.75;}
+/* Consistent settings, archives, guides, and search overlays. */
+dialog,#settings,dialog.archive-dialog,#peopleModal,#sceneName.archive-dialog,#viewerGuide,#searchResultsModal{
+  --modal-edge:var(--line);--modal-fill:var(--control);
+  background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);
+}
+dialog::backdrop,#peopleModal::backdrop,#backupConfirm::backdrop{background:#233b3b65;}
+dialog h3,.archive-head h3,#viewerGuide .guide-head h3{font-weight:700;color:var(--ink);}
+dialog button:not(.avatar){border-radius:8px;}
+dialog input:not([type=checkbox]):not([type=range]):not([type=color]),dialog select{border-radius:8px;}
+#settings .settings-tabs{background:var(--panel);gap:5px;}
+#settings .settings-tabs button{border-radius:7px;}
+#settings .settings-tabs button[aria-selected="true"]{background:var(--soft);border-color:var(--edge);color:var(--accent);}
+#settings .setting-section h4{color:var(--brand);letter-spacing:.055em;font-size:12px;}
+#settings .setting-section label{color:var(--ink);}
+#settings .preset-options button.active{background:var(--soft);border-color:var(--edge);}
+#peopleModal #people .speaker-card,#libraryList .saved-card,.archive-preview,#searchResultsModal .search-result-card{border-radius:10px;}
+#viewerGuide .guide-topic{border-radius:9px;}
+#viewerGuide .guide-footer #guideClose{border-radius:9px;}
+#viewerGuide .guide-topic[open] summary{color:var(--accent);background:var(--soft);}
+#viewerGuide .guide-steps li::before{background:var(--soft);color:var(--accent);}
+@media(min-width:761px) and (min-height:601px){
+  header{padding:12px 24px 8px;}
+  header .top-menu{margin-top:9px;padding-top:8px;gap:8px;}
+  header .top-menu>.menu-tools{padding-top:6px;}
+}
+@media(max-width:760px), (max-height:600px) and (pointer:coarse){
+  header.mobile-tools-open #mobileToolsPanel{border-radius:12px;box-shadow:var(--shadow);}
+  #importBox{padding:20px;border-radius:14px;}
+  .home-brand{gap:12px;padding-bottom:18px;}
+  .home-brand h2{font-size:21px;}
+  .home-mark{width:46px;height:46px;}
+  .home-grid{gap:23px;padding-top:20px;}
+  .home-import .import-drop{padding:24px 12px;}
+  #chooseLog,#homeGuideOpen{min-height:44px;}
+  .home-backup{margin-top:20px;padding-top:16px;}
+}
+@media(max-width:650px){
+  #importBox{padding:18px;}
+  .home-grid{grid-template-columns:minmax(0,1fr);}
+}
+
 </style><script>
 let cleanup=null, loading=false, currentId=null, activeRow=null, activeSnapshot=null, restoringArchive=false;
 let dbPromise;
@@ -1528,14 +1716,28 @@ const PRESET_NAMES={compact:'コンパクト',standard:'標準',relaxed:'ゆっ�
 function matchingReadingPreset(values){
  return Object.keys(READING_PRESETS).find(k=>Object.entries(READING_PRESETS[k]).every(([field,value])=>String(values[field])===value||(['size','line','iconSize','density'].includes(field)&&Number(values[field])===Number(value))))||null;
 }
+// The reading font menu, web-font loader and backup validation share one allowlist.
+const READING_FONT_FAMILIES=Object.freeze({
+ default:null,
+ notoSans:'Noto Sans JP',
+ zenKaku:'Zen Kaku Gothic New',
+ zenMaru:'Zen Maru Gothic',
+ mPlus1p:'M PLUS 1p'
+});
+const STANDARD_READING_FONT='system-ui,"Yu Gothic UI",Meiryo,sans-serif';
+function normalizedReadingFont(key){
+ return typeof key==='string'&&Object.hasOwn(READING_FONT_FAMILIES,key)?key:'default';
+}
 function cleanView(x,M){
  if(!isRecord(x))return {};
  const out={},channels=new Set(M.map(channelOf)),people=new Set(M.map(personOf));
  for(const k of ['parallel','pinMain','dark','showInterlaneNotices','showDesktopNotices','dice','blanks','group'])if(typeof x[k]==='boolean')out[k]=x[k];
  const number=(v,min,max)=>typeof v==='number'||typeof v==='string'&&v.trim()!==''?Number.isFinite(Number(v))&&Number(v)>=min&&Number(v)<=max:null;
  for(const [k,min,max] of [['size',12,32],['line',1.2,2.8],['iconSize',32,240]])if(number(x[k],min,max))out[k]=String(x[k]);
- for(const [k,values] of Object.entries({syncMode:['auto','independent','full'],times:['off','time','full','fullDetail','seconds'],sub:['normal','hide'],density:['7','14','23'],readingFont:['default','gothic','meiryo','mincho','rounded','biz','mono'],readingWeight:['400','700'],timelineWidth:['720','900','1100','full'],cardActions:['hover','always','menu'],cardActionsMobile:['always','menu']}))if(values.includes(x[k]))out[k]=x[k];
+ for(const [k,values] of Object.entries({syncMode:['auto','independent','full'],times:['off','time','full','fullDetail','seconds'],sub:['normal','hide'],density:['7','14','23'],readingWeight:['400','700'],timelineWidth:['720','900','1100','full'],cardActions:['hover','always','menu'],cardActionsMobile:['always','menu']}))if(values.includes(x[k]))out[k]=x[k];
 
+ // Legacy or removed font choices return to the offline-safe standard typeface.
+ if(Object.hasOwn(x,'readingFont'))out.readingFont=normalizedReadingFont(x.readingFont);
  for(const k of ['tab','activeChannel'])if(channels.has(x[k])||k==='tab'&&x[k]==='all')out[k]=x[k];
  for(const k of ['locks','hiddenChannels','channelOrder'])if(Array.isArray(x[k]))out[k]=[...new Set(x[k].filter(k=>channels.has(k)))];
  if(Array.isArray(x.selected))out.selected=[...new Set(x.selected.filter(n=>people.has(n)))];
@@ -2052,6 +2254,19 @@ function updateCardActionMode(){
  document.body.classList.toggle('actions-in-menu',mode==='menu');
  return mode;
 }
+// Fetch only the explicitly selected web font, once per document.
+function ensureReadingWebFont(key){
+ const family=READING_FONT_FAMILIES[normalizedReadingFont(key)];
+ if(!family)return;
+ const id='readingFontStylesheet-'+key;
+ if(document.getElementById(id))return;
+ const link=document.createElement('link');
+ link.id=id;
+ link.rel='stylesheet';
+ link.referrerPolicy='no-referrer';
+ link.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(family).replace(/%20/g,'+')+':wght@400;700&display=swap';
+ document.head.append(link);
+}
 function appearance(){
  const density=$('density').value;
  document.body.classList.toggle('compact-log',density==='7');
@@ -2061,7 +2276,15 @@ function appearance(){
  document.documentElement.style.setProperty('--timeline-text-width',width.value==='full'?'none':width.value+'px');
  document.body.classList.toggle('timeline-width-full',width.value==='full');
  updateCardActionMode();
- const fonts={default:'system-ui,"Yu Gothic UI",Meiryo,sans-serif',gothic:'"Yu Gothic","Yu Gothic UI",Meiryo,sans-serif',meiryo:'Meiryo,"Yu Gothic UI",sans-serif',mincho:'"Yu Mincho","Hiragino Mincho ProN",serif',rounded:'"Hiragino Maru Gothic ProN","UD Digi Kyokasho N-R","Yu Gothic UI",sans-serif',biz:'"BIZ UDゴシック","BIZ UD Gothic","BIZ UDGothic","BIZ UDPGothic","Yu Gothic UI",sans-serif',mono:'"MS Gothic",monospace'};const f=$('readingFont'),w=$('readingWeight');if(!Object.hasOwn(fonts,f.value))f.value='default';if(!['400','700'].includes(w.value))w.value='400';document.documentElement.style.setProperty('--reading-font',fonts[f.value]);document.documentElement.style.setProperty('--reading-weight',w.value);for(const [k,prop,unit] of [['size','--fs','px'],['line','--leading',''],['iconSize','--avatar','px']]){document.documentElement.style.setProperty(prop,$(k).value+unit);$(k+'Out').textContent=$(k).value+unit}document.documentElement.style.setProperty('--space',$('density').value+'px');updatePresetUI()}
+ const f=$('readingFont'),w=$('readingWeight');
+ const fontKey=normalizedReadingFont(f.value),family=READING_FONT_FAMILIES[fontKey];
+ f.value=fontKey;
+ $('readingWebFontNote').hidden=!family;
+ if(family)ensureReadingWebFont(fontKey);
+ if(!['400','700'].includes(w.value))w.value='400';
+ document.documentElement.style.setProperty('--reading-font',family?'"'+family+'",'+STANDARD_READING_FONT:STANDARD_READING_FONT);
+ document.documentElement.style.setProperty('--reading-weight',w.value);
+ for(const [k,prop,unit] of [['size','--fs','px'],['line','--leading',''],['iconSize','--avatar','px']]){document.documentElement.style.setProperty(prop,$(k).value+unit);$(k+'Out').textContent=$(k).value+unit}document.documentElement.style.setProperty('--space',$('density').value+'px');updatePresetUI()}
 // Visual-only setting changes must not rebuild the log (or discard a selection).
 const visualSettingKeys=new Set(['readingFont','readingWeight','size','line','iconSize','density','timelineWidth']);
 function updateReadingSettings(rebuild=false){
