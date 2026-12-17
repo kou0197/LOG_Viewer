@@ -1515,11 +1515,10 @@ body.dark #homeManageModal .archive-footer #homeManageDeleteYes{border-color:var
 }
 
 </style><script>
-let cleanup=null, loading=false, currentId=null, activeRow=null, activeSnapshot=null, restoringArchive=false;
+let cleanup=null, loading=false, currentId=null, activeRow=null, activeSnapshot=null, activeFlush=null, restoringArchive=false;
 let dbPromise;
 function db(){return dbPromise ||= new Promise((resolve,reject)=>{try{const r=indexedDB.open('ccfolia-log-archive-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('logs',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('保存データベースが使用中です'));}catch(e){reject(e)}})}
 async function storeOp(mode,fn){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction('logs',mode);const r=fn(t.objectStore('logs'));t.oncomplete=()=>resolve(r.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('保存処理が中断されました'))})}
-function lastId(id){try{if(id===null)localStorage.removeItem('ccfolia-last-log');else localStorage.setItem('ccfolia-last-log',id)}catch{}}
 async function logMetadata(){
  const d=await db();
  return new Promise((resolve,reject)=>{
@@ -1618,7 +1617,7 @@ get('homeManageDeleteYes').onclick=async()=>{
  if(loading||!homeManageTarget)return;const id=homeManageTarget;setHomeBusy(true,'削除中…');get('homeManageError').textContent='';
  try{
   await storeOp('readwrite',s=>s.delete(id));
-  if(currentId===id){lastId(null);if(cleanup)cleanup();cleanup=null;currentId=null;activeRow=null;activeSnapshot=null;get('log').replaceChildren()}
+  if(currentId===id){if(cleanup)cleanup();cleanup=null;currentId=null;activeRow=null;activeSnapshot=null;activeFlush=null;get('log').replaceChildren()}
   get('homeManageModal').close();await showLogs();setHomeStatus('ログを削除しました。')
  }catch(e){get('homeManageError').textContent='削除できませんでした：'+e.message;setHomeStatus('')}
  finally{setHomeBusy(false)}
@@ -1678,19 +1677,23 @@ async function loadLog(file,knownRow=null){
   const row=makeLoadedLogRow(id,file.name,raw,prior);
   let title=libraryTitle(row);
   setHomeStatus(data.messages.length.toLocaleString('ja-JP')+' 件の発言を表示準備中…');await paint();
-  if(cleanup)cleanup();cleanup=null;activeSnapshot=null;activeRow=null;currentId=null;
+  if(cleanup)cleanup();cleanup=null;activeSnapshot=null;activeFlush=null;activeRow=null;currentId=null;
   get('log').replaceChildren();get('q').value='';get('scroll').scrollTop=0;document.body.classList.remove('dark','reading','ribbon-selecting');get('reading').textContent='読書モード';for(let d of document.querySelectorAll('dialog[open]'))d.close();get('sceneBar').hidden=true;get('logTitle').textContent=title;document.title=title+' | ログビュアー';
   cleanup=boot(data,id,title);
   currentId=id;activeRow=row;
   get('importScreen').hidden=true;get('importError').textContent='';
   try{if(!localStorage.getItem('ccfolia-guide-seen')){showViewerGuide();localStorage.setItem('ccfolia-guide-seen','1')}}catch{}
-  try{if(!canSave)throw Error('管理情報を読み込めませんでした');await storeOp('readwrite',s=>s.put(activeRow));if(currentId===id&&get('importScreen').hidden)lastId(id)}
+  try{if(!canSave)throw Error('管理情報を読み込めませんでした');await storeOp('readwrite',s=>s.put(activeRow));}
   catch(e){viewerWarning('ログは閲覧できますが、ブラウザへの保存に失敗しました。元のJSONか一括バックアップを保管してください。')}
   setHomeStatus('');
  }catch(e){get('importError').textContent=e.message||'ログを読み込めませんでした';get('importScreen').hidden=false;get('returnLog').hidden=!cleanup;setHomeStatus('')}
  finally{setHomeBusy(false);get('logFile').value=''}
 }
-get('chooseLog').onclick=()=>get('logFile').click();get('openLog').onclick=()=>{if(loading)return;lastId(null);get('importScreen').hidden=false;setHomeStatus('');showLogs()};get('returnLog').onclick=()=>{if(!loading&&cleanup){get('importScreen').hidden=true;setHomeStatus('');lastId(currentId)}};get('logFile').onchange=e=>loadLog(e.target.files[0]);get('importBox').ondragover=e=>{e.preventDefault();get('importBox').classList.add('drag')};get('importBox').ondragleave=()=>get('importBox').classList.remove('drag');get('importBox').ondrop=e=>{e.preventDefault();get('importBox').classList.remove('drag');loadLog(e.dataTransfer.files[0])};
+get('chooseLog').onclick=()=>get('logFile').click();
+// Save immediately before showing the library, including scroll events still in the debounce window.
+get('openLog').onclick=()=>{if(loading)return;activeFlush?.();get('importScreen').hidden=false;setHomeStatus('');showLogs()};
+get('returnLog').onclick=()=>{if(!loading&&cleanup){get('importScreen').hidden=true;setHomeStatus('')}};
+get('logFile').onchange=e=>loadLog(e.target.files[0]);get('importBox').ondragover=e=>{e.preventDefault();get('importBox').classList.add('drag')};get('importBox').ondragleave=()=>get('importBox').classList.remove('drag');get('importBox').ondrop=e=>{e.preventDefault();get('importBox').classList.remove('drag');loadLog(e.dataTransfer.files[0])};
 // Versioned, offline-only complete archive. Keep the existing per-log export format unchanged.
 const ARCHIVE_FORMAT='ccfolia-log-viewer-archive';
 const viewKey=id=>'ccfolia-view-v1-'+id;
@@ -1874,7 +1877,7 @@ async function restoreArchive(file){
   });
   committed=true;
   if(policy==='replace'&&selected.some(r=>r.id===currentId)){
-   if(cleanup)cleanup(true);cleanup=null;activeSnapshot=null;activeRow=null;currentId=null;lastId(null);get('log').replaceChildren();
+   if(cleanup)cleanup(true);cleanup=null;activeSnapshot=null;activeFlush=null;activeRow=null;currentId=null;get('log').replaceChildren();
   }
   restoringArchive=false;
   await showLogs();
@@ -2372,11 +2375,18 @@ function switchReadingMode(next){if(parallel===next)return;const a=modeReadingAn
 }
 $('timelineMode').onclick=()=>switchReadingMode(false);$('parallelMode').onclick=()=>switchReadingMode(true);document.querySelectorAll('.top-pop').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.top-pop').forEach(o=>{if(o!==d)o.open=false});},opts));document.addEventListener('click',e=>{document.querySelectorAll('.top-pop[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})},opts);document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.top-pop[open]').forEach(d=>d.open=false)},opts);$('syncMode').onchange=()=>{const a=settingsAnchor();syncMode=$('syncMode').value;render();restoreSettingsAnchor(a);persist()};nav();render();$('scroll').scrollTop=saved.scroll||0;window.addEventListener('pagehide',flushSave,opts);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushSave()},opts);
- activeSnapshot=()=>({view:snapshotView(),marks:cleanMarks(marks,M)});
- return (skipSave=false)=>{clearTimeout(searchTimer);clearTimeout(saveTimer);if(!skipSave)flushSave();for(const url of portraitUrls.values())if(url.startsWith('blob:'))URL.revokeObjectURL(url);portraitUrls.clear();modePositionToken++;controller.abort();mobileNavAbort.abort();$('log').querySelector('.parallel-grid')?._widthObserver?.disconnect();$('scroll').onscroll=null;document.querySelectorAll('.hybrid-lane').forEach(l=>l.onscroll=null);searchRows=[];paintedSearch.clear();resultItems=[];resultFiltered=[];$('searchResultsList').replaceChildren();};
+ activeSnapshot=()=>({view:snapshotView(),marks:cleanMarks(marks,M)});activeFlush=flushSave;
+ return (skipSave=false)=>{clearTimeout(searchTimer);clearTimeout(saveTimer);if(!skipSave)flushSave();if(activeFlush===flushSave)activeFlush=null;for(const url of portraitUrls.values())if(url.startsWith('blob:'))URL.revokeObjectURL(url);portraitUrls.clear();modePositionToken++;controller.abort();mobileNavAbort.abort();$('log').querySelector('.parallel-grid')?._widthObserver?.disconnect();$('scroll').onscroll=null;document.querySelectorAll('.hybrid-lane').forEach(l=>l.onscroll=null);searchRows=[];paintedSearch.clear();resultItems=[];resultFiltered=[];$('searchResultsList').replaceChildren();};
 }
-async function restoreLastLog(){let id;try{id=localStorage.getItem('ccfolia-last-log');if(id){const row=await storeOp('readonly',s=>s.get(id));if(row){await loadLog(new File([row.raw],row.name,{type:'application/json'}),row);if(get('importScreen').hidden)return;}lastId(null);}}catch(e){get('importError').textContent='前回のログを復元できませんでした：'+e.message;}await showLogs();}
-restoreLastLog();
+// Every fresh load starts at the log library. Ignore only the old auto-open pointer;
+ // per-log view keys (scroll, lane positions, filters, settings and marks) are untouched.
+function startAtHome(){
+ try{localStorage.removeItem('ccfolia-last-log')}catch{}
+ get('importScreen').hidden=false;
+ get('returnLog').hidden=true;
+ return showLogs();
+}
+startAtHome();
 </script>
 <script>
 (()=>{const menus=[...document.querySelectorAll('header .top-pop')];function place(m){if(!m.open)return;const a=m.querySelector('summary').getBoundingClientRect(),p=m.querySelector('.pop-panel'),w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;const x=Math.max(8,Math.min(a.left,w-p.offsetWidth-8)),y=Math.min(a.bottom+6,Math.max(8,h-100));p.style.setProperty('--safe-x',x+'px');p.style.setProperty('--safe-y',y+'px');p.style.setProperty('--safe-h',Math.max(0,h-y-8)+'px');}const update=()=>menus.forEach(place);menus.forEach(m=>{m.addEventListener('toggle',()=>{place(m);requestAnimationFrame(()=>place(m))});m.querySelector('summary').addEventListener('click',()=>requestAnimationFrame(()=>place(m)))});window.addEventListener('resize',update);if(window.ResizeObserver)new ResizeObserver(update).observe(document.querySelector('header'));})();
