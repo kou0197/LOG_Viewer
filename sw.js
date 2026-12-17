@@ -1,7 +1,7 @@
 // Cache only the application shell, never imported logs or backups.
 // The prefix includes the scope so that separate projects on the same origin stay independent.
 const PREFIX = 'ccfolia-log-viewer:' + self.registration.scope + ':';
-const CACHE = PREFIX + '6d4884c4dec5';
+const CACHE = PREFIX + '66eb35e53944';
 const base = new URL(self.registration.scope);
 const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const urls = files.map(file => new URL(file, base).href);
