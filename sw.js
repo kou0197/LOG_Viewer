@@ -1,5 +1,5 @@
 const PREFIX = 'ccfolia-viewer-' + self.registration.scope + '-';
-const CACHE = PREFIX + '6c3f10afa381';
+const CACHE = PREFIX + '99f64ae81d6d';
 const ASSETS = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(url => new Request(url,{cache:'reload'})))));
