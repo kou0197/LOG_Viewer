@@ -1,22 +1,34 @@
-# ココフォリア ログビュアー PWA
+# ココフォリア ログビュアー
 
-## GitHub Pages 公開
-1. GitHubで新規Publicリポジトリ（例: log-viewer）を作成。
-2. ZIPを展開し、README.mdを含む中身をリポジトリのルートにアップロード（index.htmlとsw.jsは同じ階層）。.nojekyllも含める。
-3. Settings → Pages → Build and deployment → Source: Deploy from a branch → main / (root) → Save。
-4. 公開URLをPages画面で確認して開く。
+ココフォリアのログJSONをPC・スマートフォンで閲覧する静的Webアプリです。
+最新版（連続発言区切り線改善版）のHTML本体は変更していません。
+ビルドやサーバー側の処理は不要です。
 
-## インストール
-- Android Chrome: メニュー → ホーム画面に追加 / アプリをインストール。
-- iPhone Safari: 共有 → ホーム画面に追加。
-- PC Chrome/Edge: アドレスバーのインストールアイコンまたはブラウザメニュー。
-- 初回はオンラインで開き、読み込み完了後に再度開いてから機内モードで起動を確認。
-- file:// で直接開く場合はPWAのキャッシュ機能は利用できません。HTTPSまたはlocalhostが必要です。
+## GitHub Pagesへの公開
 
-## 更新
-index.html等を更新する際はsw.jsのCACHE末尾のバージョンも変更し、まとめてアップロード。新しいキャッシュの準備が成功した後、古いアプリのタブやウィンドウをすべて閉じて再度開くと更新が有効になります。ログ用IndexedDBやlocalStorageは削除しません。
+1. GitHubで公開用のリポジトリを作成します（例: ccfolia-log-viewer）。
+2. このディレクトリ内のファイルをリポジトリのルートへアップロードし、mainブランチへコミットします。
+3. リポジトリの Settings → Pages を開きます。
+4. Source: Deploy from a branch、Branch: main / (root) を選び、Save を押します。
+5. デプロイ完了後、Pagesに表示されるURLを開きます。
 
-## データと注意点
-公開するのはアプリのみ。個人のログJSON、画像、バックアップはリポジトリに入れないでください。端末・ブラウザ・公開URL間のデータ自動移行や同期はありません。元のJSONと管理情報のバックアップを保管してください。ブラウザによる保存領域の削除や容量不足は防げません。
+公開ファイル: index.html、manifest.webmanifest、sw.js、icon-192.png、icon-512.png、.nojekyll、README.md。
 
-ローカル確認: このフォルダで `python -m http.server 8000` を実行し http://localhost:8000/ を開く。
+参考: https://docs.github.com/ja/pages/getting-started-with-github-pages/creating-a-github-pages-site
+
+## 保存データとプライバシー
+
+ログや閲覧設定、栞などはブラウザ内（IndexedDB / localStorage）に保存されます。
+現行のローカルHTMLから公開URLに移る際は、元のアプリのログ一覧で一括バックアップを作成し、
+公開URL側のアプリで復元してください。別端末・別ブラウザとの自動同期はありません。
+ログJSONやバックアップ、個人的な画像をGitHubリポジトリへアップロードしないでください。
+GitHub Pagesは公開サイトです。同じオリジンに別の信頼できないアプリを置かないでください。
+
+## 更新とオフライン利用
+
+初回はオンラインでアクセスしてください。対応ブラウザではアプリ本体をキャッシュするため、
+準備完了後はオフラインで開けます。インストール手順はブラウザ・OSによって異なります。
+更新時には index.html などを差し替え、sw.js 内 CACHE のバージョン文字列も毎回変更してください。
+古いタブやホーム画面から開いたアプリをすべて閉じて開き直すと、新しいバージョンへ切り替わります。
+アプリ側の保存データはサービスワーカーによって削除されません。
+GitHub Pages上での動作、実機へのインストール、オフライン動作は公開後に確認してください。
