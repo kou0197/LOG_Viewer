@@ -1,9 +1,9 @@
 // Cache only the application shell, never imported logs or backups.
 // The prefix includes the scope so that separate projects on the same origin stay independent.
 const PREFIX = 'ccfolia-log-viewer:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'a0ba04b331e1';
+const CACHE = PREFIX + '2026-12-19-drive-deploy-5';
 const base = new URL(self.registration.scope);
-const files = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const files = ['index.html', 'drive-config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const urls = files.map(file => new URL(file, base).href);
 const entry = urls[0];
 
@@ -32,6 +32,16 @@ self.addEventListener('fetch', event => {
       // Use one consistent release until the new service worker is activated.
       const cache = await caches.open(CACHE);
       return (await cache.match(entry)) || fetch(request);
+    })());
+  } else if (url.href === new URL('drive-config.js', base).href) {
+    // A public OAuth client ID can be set after the initial deployment. Refresh its config online.
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response = await fetch(request, {cache: 'no-cache'});
+        if (response.ok && !response.redirected) await cache.put(request, response.clone());
+        return response;
+      } catch { return (await cache.match(request)) || Response.error(); }
     })());
   } else if (urls.includes(url.href)) {
     event.respondWith(caches.open(CACHE).then(async cache =>
